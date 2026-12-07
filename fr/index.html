@@ -43,8 +43,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- 3 families (was 4): Bebas Neue dropped; numerals now use Archivo Black -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" onload="this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap"></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wght@0,400;0,500;0,600;1,400&display=swap" onload="this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wght@0,400;0,500;0,600;1,400&display=swap"></noscript>
   <style>
     :root {
       --navy-0:      #020810;
@@ -57,10 +57,10 @@
       --gold-border: rgba(201,168,76,0.22);
       --white:       #f0f4ff;
       --white-dim:   rgba(240,244,255,0.70);
-      --white-faint: rgba(240,244,255,0.45);
+      --white-faint: rgba(240,244,255,0.62);
       --font-display:'Archivo Black', sans-serif;
       --font-head:   'Archivo', sans-serif;
-      --font-mono:   'Space Mono', monospace;
+      --font-mono:   'Archivo', sans-serif;
       --ease-out:    cubic-bezier(.16,1,.3,1);
       --nav-h:       72px;
     }
@@ -110,7 +110,7 @@
     .lang-switch a:hover { color:var(--gold); }
     .lang-switch .lang-active { color:var(--gold); font-weight:700; }
     .lang-switch .sep { color:var(--white-faint); }
-    .nav-cta { font-family:var(--font-mono); font-size:.7rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--navy-0); background:var(--gold); border-radius:3px; padding:.55rem 1.1rem; transition:background .2s, transform .1s; }
+    .nav-cta { font-family:var(--font-head); font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--navy-0); background:var(--gold); border-radius:3px; padding:.55rem 1.1rem; transition:background .2s, transform .1s; }
     .nav-cta:hover { background:var(--gold-light); }
     .nav-cta:active { transform:scale(.97); }
 
@@ -129,7 +129,7 @@
     /* ── BUTTONS ── */
     .btn-primary, .btn-outline, .btn-ghost {
       display:inline-flex; align-items:center; gap:.6rem;
-      font-family:var(--font-mono); font-size:.75rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+      font-family:var(--font-head); font-size:.85rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
       border-radius:3px; padding:.9rem 1.8rem;
       transition:background .2s, border-color .2s, color .2s, transform .1s;
     }
@@ -146,22 +146,24 @@
     #hero { position:relative; min-height:100vh; min-height:100svh; display:flex; align-items:center; justify-content:center; overflow:hidden; }
     #particle-canvas { position:absolute; inset:0; width:100%; height:100%; }
     .hero-glow { position:absolute; inset:0; pointer-events:none; background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(201,168,76,.10) 0%, transparent 65%), radial-gradient(ellipse 35% 35% at 85% 75%, rgba(201,168,76,.05) 0%, transparent 55%); }
-    .hero-content { position:relative; z-index:2; text-align:center; max-width:980px; padding:calc(var(--nav-h) + 2.5rem) 1.5rem 7rem; }
-    .hero-eyebrow { font-family:var(--font-mono); font-size:.7rem; letter-spacing:.28em; color:var(--gold); text-transform:uppercase; margin-bottom:2rem; display:flex; align-items:center; justify-content:center; gap:1rem; }
-    .hero-eyebrow::before, .hero-eyebrow::after { content:''; width:36px; height:1px; background:var(--gold); opacity:.5; flex-shrink:0; }
-    .hero-h1 { font-family:var(--font-display); font-weight:400; font-size:clamp(2.6rem, 6vw, 5.75rem); line-height:.95; letter-spacing:-.03em; color:var(--white); margin-bottom:1.75rem; text-wrap:balance; }
-    .hero-h1 .gold { color:var(--gold); display:block; }
+    .hero-content { position:relative; z-index:2; text-align:center; max-width:1100px; width:100%; padding:calc(var(--nav-h) + 2rem) 1.5rem 5.5rem; }
+    .hero-h1 { font-family:var(--font-display); font-weight:400; font-size:clamp(2rem, 4vw, 3.5rem); line-height:1; letter-spacing:-.025em; color:var(--white); margin-bottom:1.5rem; text-wrap:balance; }
     .hero-sub { font-size:1.1rem; color:var(--white-dim); max-width:580px; margin:0 auto; line-height:1.75; text-wrap:pretty; }
     .hero-ctas { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-top:2.25rem; }
 
-    /* product proof row: what's live, above the fold */
-    .hero-proof { margin-top:3.5rem; display:flex; flex-direction:column; align-items:center; gap:1rem; }
-    .hero-proof-label { font-family:var(--font-mono); font-size:.74rem; font-weight:700; letter-spacing:.16em; color:var(--white); text-transform:uppercase; display:flex; align-items:center; gap:.6rem; }
-    .hero-proof-label .gold { color:var(--gold); }
-    .hero-proof-list { display:flex; flex-wrap:wrap; justify-content:center; gap:.6rem; list-style:none; }
-    .hero-proof-list a { display:inline-flex; align-items:center; gap:.55rem; font-size:.85rem; font-weight:500; color:var(--white); background:rgba(6,13,26,.6); border:1px solid var(--gold-border); border-radius:100px; padding:.45rem 1rem; transition:border-color .2s, background .2s, transform .1s; }
-    .hero-proof-list a:hover { border-color:var(--gold); background:var(--gold-dim); }
-    .hero-proof-list a:active { transform:scale(.97); }
+    /* product accordion: what's live, above the fold. Set --shot:url(...) on a .hp to give a panel a real screenshot */
+    .hero-products { margin:3rem auto 0; max-width:1000px; }
+    .hp-list { display:flex; gap:.6rem; height:200px; list-style:none; }
+    .hp-item { flex:1 1 0; min-width:0; transition:flex .5s var(--ease-out); }
+    .hp-list:not(:hover):not(:focus-within) .hp-item:first-child, .hp-item:hover, .hp-item:focus-within { flex:3.2 1 0; }
+    .hp { position:relative; display:flex; flex-direction:column; justify-content:flex-start; gap:.3rem; height:100%; padding:1.25rem; text-align:left; overflow:hidden; border:1px solid var(--gold-border); border-top:3px solid var(--brand, var(--gold-border)); border-radius:8px; --tint:linear-gradient(160deg, color-mix(in srgb, var(--brand, var(--navy-3)) 40%, var(--navy-2)) 0%, var(--navy-2) 78%); background-color:var(--navy-2); background-image:linear-gradient(180deg, rgba(6,13,26,.12), rgba(6,13,26,.72)), var(--shot, var(--tint)); background-size:cover; background-position:top center; transition:border-color .2s, transform .1s; }
+    .hp:hover, .hp:focus-visible { border-color:var(--gold); }
+    .hp:active { transform:scale(.98); }
+    .hp-name { font-family:var(--font-display); font-size:1.15rem; line-height:1.15; letter-spacing:-.01em; color:var(--white); }
+    .hp-tag { font-size:.78rem; font-weight:600; color:var(--gold); }
+    .hp-more { position:absolute; left:1.25rem; bottom:1.25rem; width:380px; display:flex; flex-direction:column; gap:.7rem; opacity:0; transition:opacity .25s; }
+    .hp-list:not(:hover):not(:focus-within) .hp-item:first-child .hp-more, .hp-item:hover .hp-more, .hp-item:focus-within .hp-more { opacity:1; transition-delay:.18s; }
+    .hp-status { display:flex; align-items:center; gap:.5rem; font-size:.75rem; font-weight:600; color:var(--white); }
     .live-dot { width:6px; height:6px; border-radius:50%; background:#4ade80; box-shadow:0 0 0 3px rgba(74,222,128,.15); flex-shrink:0; }
 
     .hero-enter { opacity:0; transform:translateY(20px); animation:fadeUp .7s var(--ease-out) forwards; }
@@ -172,15 +174,9 @@
     .scroll-line { width:1px; height:40px; background:linear-gradient(to bottom, var(--gold), transparent); animation:linePulse 2s ease-in-out infinite; transform-origin:top; }
 
     /* ── MARQUEE ── */
-    .marquee-strip { background:var(--gold); padding:.85rem 0; overflow:hidden; }
-    .marquee-track { display:flex; width:max-content; animation:marquee 40s linear infinite; white-space:nowrap; }
-    .marquee-item { display:flex; align-items:center; gap:2rem; padding:0 2rem; font-weight:600; font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; color:var(--navy-0); }
-    .marquee-dot { width:4px; height:4px; background:var(--navy-0); border-radius:50%; opacity:.45; flex-shrink:0; }
 
     /* ── SHARED ── */
     .s-inner { max-width:1200px; margin:0 auto; padding:6rem 3rem; }
-    .s-label { font-family:var(--font-mono); font-size:.7rem; letter-spacing:.28em; color:var(--gold); text-transform:uppercase; margin-bottom:1rem; display:flex; align-items:center; gap:.7rem; }
-    .s-label::before { content:''; width:22px; height:1px; background:var(--gold); }
     .s-title { font-family:var(--font-display); font-weight:400; font-size:clamp(2.2rem, 4.6vw, 3.9rem); line-height:1.0; letter-spacing:-.025em; color:var(--white); margin-bottom:1.25rem; text-wrap:balance; }
     .s-intro { font-size:1.02rem; color:var(--white-dim); max-width:580px; line-height:1.8; margin-bottom:3.5rem; text-wrap:pretty; }
 
@@ -198,7 +194,6 @@
       line-height:1.1; letter-spacing:-.02em;
       color:var(--white); max-width:860px; text-wrap:balance;
     }
-    .statement-lede em { font-style:normal; color:var(--gold); }
     .statement-body { max-width:660px; }
     .statement-text { font-size:1.05rem; color:var(--white-dim); line-height:1.85; }
     .statement-text + .statement-text { margin-top:1.3rem; }
@@ -213,7 +208,7 @@
 
     /* ── PRODUCTS (question → answer) ── */
     #products { background:var(--navy-1); }
-    .p-list { display:flex; flex-direction:column; list-style:none; }
+    .p-list { display:flex; flex-direction:column; list-style:none; padding:0; }
     .p-item { border-bottom:1px solid var(--gold-border); }
     .p-item:first-child { border-top:1px solid var(--gold-border); }
     .p-link {
@@ -305,7 +300,6 @@
     @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
     @keyframes fadeIn { to { opacity:1; } }
     @keyframes linePulse { 0%,100% { opacity:.4; transform:scaleY(1); } 50% { opacity:1; transform:scaleY(.65); } }
-    @keyframes marquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
     @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:.35; } }
     .live-dot.pulse { animation:blink 2.4s ease-in-out infinite; }
 
@@ -313,7 +307,6 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
       .reveal, .hero-enter { opacity: 1; transform: none; }
-      .marquee-track { animation: none; }
     }
     @media (prefers-reduced-transparency: reduce) {
       nav.scrolled { background:var(--navy-1); backdrop-filter:none; -webkit-backdrop-filter:none; }
@@ -330,6 +323,12 @@
       .footer-grid { grid-template-columns:1fr 1fr; }
     }
     @media (max-width:900px) {
+      /* no hover on touch: the accordion becomes a 2x2 grid of name + tagline */
+      .hero-products { margin-top:2.25rem; max-width:420px; }
+      .hp-list { display:grid; grid-template-columns:1fr 1fr; height:auto; }
+      .hp-item, .hp-list:not(:hover):not(:focus-within) .hp-item:first-child, .hp-item:hover, .hp-item:focus-within { flex:none; }
+      .hp { min-height:92px; padding:1rem; }
+      .hp-more { display:none; }
       nav { padding:0 1.25rem; }
       .nav-links, .nav-cta { display:none; }
       .hamburger { display:flex; }
@@ -346,12 +345,6 @@
       .footer-bottom { flex-direction:column; gap:.4rem; text-align:center; padding:1.2rem 1.25rem; }
     }
     @media (max-width:560px) {
-      .hero-eyebrow { font-size:.64rem; letter-spacing:.2em; gap:.75rem; }
-      .hero-eyebrow::before, .hero-eyebrow::after { width:20px; }
-      .eb-tag { display:none; }
-      .hero-proof { margin-top:2.75rem; }
-      .hero-proof-list { display:grid; grid-template-columns:1fr 1fr; width:100%; max-width:340px; }
-      .hero-proof-list a { width:100%; justify-content:center; padding:.6rem .5rem; }
       .hero-ctas a { flex:1 1 100%; justify-content:center; }
       .statement-tenets { grid-template-columns:1fr; }
       .tenet, .tenet + .tenet { padding:1.4rem 0 0; border-left:none; margin-top:0; }
@@ -443,7 +436,7 @@
   <a href="#products">Produits</a>
   <a href="#writing">Écrits</a>
   <a href="#infra">Infrastructure</a>
-  <a href="https://products.uboralabs.com/fr" target="_blank" rel="noopener" class="btn-primary">Voir nos produits</a>
+  <a href="mailto:contact@uboralabs.com" class="btn-primary">Nous contacter</a>
 </div>
 
 <!-- NAVBAR -->
@@ -464,7 +457,7 @@
       <span class="sep" aria-hidden="true">/</span>
       <span class="lang-active" aria-current="page">FR</span>
     </div>
-    <a href="https://products.uboralabs.com" target="_blank" rel="noopener" class="nav-cta">Produits</a>
+    <a href="mailto:contact@uboralabs.com" class="nav-cta">Nous contacter</a>
     <button class="hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
       <span></span><span></span><span></span>
     </button>
@@ -478,28 +471,34 @@
   <canvas id="particle-canvas" aria-hidden="true"></canvas>
   <div class="hero-glow"></div>
   <div class="hero-content">
-    <div class="hero-eyebrow hero-enter he1"><span class="eb-tag">Where Hope Meets Code ·&nbsp;</span>Studio R&amp;D · Groupe Leukam</div>
-    <h1 class="hero-h1 hero-enter he2">
-      Nous étudions<br>
-      <span class="gold">le Cameroun.</span>
-      Puis nous construisons.
-    </h1>
+    <h1 class="hero-h1 hero-enter he2">Nous étudions le Cameroun.<br>Puis nous construisons.</h1>
     <p class="hero-sub hero-enter he3">
       Ubora Labs est un studio de recherche et développement technologique.
       Nous identifions les lacunes dans l'infrastructure numérique, et construisons
       des systèmes pour les combler, depuis la base.
     </p>
     <div class="hero-ctas hero-enter he4">
-      <a href="https://products.uboralabs.com/fr" target="_blank" rel="noopener" class="btn-primary">Voir nos produits <span aria-hidden="true">→</span></a>
-      <a href="mailto:contact@uboralabs.com" class="btn-ghost">Nous contacter</a>
+      <a href="mailto:contact@uboralabs.com" class="btn-primary">Nous contacter</a>
+      <a href="#writing" class="btn-ghost">Lire nos écrits</a>
     </div>
-    <div class="hero-proof hero-enter he5">
-      <span class="hero-proof-label"><span class="live-dot pulse" aria-hidden="true"></span><span><span class="gold">4 produits</span> en production</span></span>
-      <ul class="hero-proof-list">
-        <li><a href="https://uboraecoles.com" target="_blank" rel="noopener">Ubora Écoles</a></li>
-        <li><a href="https://ezraservice.com" target="_blank" rel="noopener">Ezra Service</a></li>
-        <li><a href="https://uboraliving.com" target="_blank" rel="noopener">Ubora Living</a></li>
-        <li><a href="https://kreastar.com" target="_blank" rel="noopener">Kreastar</a></li>
+    <div class="hero-products hero-enter he5">
+      <ul class="hp-list">
+        <li class="hp-item"><a class="hp" style="--brand:#3456b8" href="https://uboraecoles.com" target="_blank" rel="noopener">
+          <span class="hp-name">Ubora Écoles</span><span class="hp-tag">Infrastructure scolaire</span>
+          <span class="hp-more"><span class="hp-status"><span class="live-dot" aria-hidden="true"></span>En production · uboraecoles.com ↗</span></span>
+        </a></li>
+        <li class="hp-item"><a class="hp" style="--brand:#f26b3a" href="https://ezraservice.com" target="_blank" rel="noopener">
+          <span class="hp-name">Ezra Service</span><span class="hp-tag">Services à domicile à la demande</span>
+          <span class="hp-more"><span class="hp-status"><span class="live-dot" aria-hidden="true"></span>En production · ezraservice.com ↗</span></span>
+        </a></li>
+        <li class="hp-item"><a class="hp" style="--brand:#2f8a57" href="https://uboraliving.com" target="_blank" rel="noopener">
+          <span class="hp-name">Ubora Living</span><span class="hp-tag">Infrastructure locative</span>
+          <span class="hp-more"><span class="hp-status"><span class="live-dot" aria-hidden="true"></span>En production · uboraliving.com ↗</span></span>
+        </a></li>
+        <li class="hp-item"><a class="hp" style="--brand:#e8a91d" href="https://kreastar.com" target="_blank" rel="noopener">
+          <span class="hp-name">Kreastar</span><span class="hp-tag">Marketing d'influence local</span>
+          <span class="hp-more"><span class="hp-status"><span class="live-dot" aria-hidden="true"></span>En production · kreastar.com ↗</span></span>
+        </a></li>
       </ul>
     </div>
   </div>
@@ -509,28 +508,14 @@
   </div>
 </section>
 
-<!-- MARQUEE -->
-<div class="marquee-strip" aria-hidden="true">
-  <div class="marquee-track">
-    <div class="marquee-item">Where Hope Meets Code <span class="marquee-dot"></span></div>
-    <div class="marquee-item">Construit depuis la Base <span class="marquee-dot"></span></div>
-    <div class="marquee-item">Un Secteur à la Fois <span class="marquee-dot"></span></div>
-    <div class="marquee-item">Conçu pour la 2G <span class="marquee-dot"></span></div>
-    <div class="marquee-item">Where Hope Meets Code <span class="marquee-dot"></span></div>
-    <div class="marquee-item">Construit depuis la Base <span class="marquee-dot"></span></div>
-    <div class="marquee-item">Un Secteur à la Fois <span class="marquee-dot"></span></div>
-    <div class="marquee-item">Conçu pour la 2G <span class="marquee-dot"></span></div>
-  </div>
-</div>
 
 <!-- STATEMENT -->
 <section id="statement" aria-labelledby="statement-title">
   <div class="s-inner">
-    <div class="s-label reveal" id="statement-title">Le Lab</div>
     <div class="statement-lede-wrap reveal d1">
-      <p class="statement-lede">
+      <p class="statement-lede" id="statement-title">
         La plupart des logiciels conçus pour les marchés africains sont adaptés de produits pensés ailleurs.
-        <em>Nous travaillons dans l'autre sens.</em>
+        Nous travaillons dans l'autre sens.
       </p>
     </div>
     <div class="statement-body reveal d2">
@@ -571,11 +556,10 @@
 <section id="products" aria-labelledby="products-title">
   <div class="s-inner">
     <div class="reveal">
-      <div class="s-label">Depuis le Lab</div>
       <h2 class="s-title" id="products-title">Quatre questions.<br>Quatre produits en production.</h2>
     </div>
     <p class="s-intro reveal d1">Chaque produit du lab commence par un problème observé sur le terrain, affiné en une question assez précise pour construire autour.</p>
-    <ul class="p-list">
+    <ol class="p-list">
       <li class="p-item reveal d1">
         <a class="p-link" href="https://uboraecoles.com" target="_blank" rel="noopener">
           <span class="p-num" aria-hidden="true">01</span>
@@ -632,7 +616,7 @@
           </div>
         </a>
       </li>
-    </ul>
+    </ol>
     <div class="p-cta-wrap reveal">
       <a href="https://products.uboralabs.com/fr" target="_blank" rel="noopener" class="btn-outline">Découvrir tous nos produits <span aria-hidden="true">→</span></a>
     </div>
@@ -643,7 +627,6 @@
 <section id="infra" aria-labelledby="infra-title">
   <div class="s-inner">
     <div class="reveal">
-      <div class="s-label">Infrastructure Partagée</div>
       <h2 class="s-title" id="infra-title">La couche sous<br>tout le reste</h2>
     </div>
     <p class="s-intro reveal d1">
@@ -668,7 +651,6 @@
 <section id="writing" aria-labelledby="writing-title">
   <div class="s-inner">
     <div class="reveal">
-      <div class="s-label">Écrits</div>
       <h2 class="s-title" id="writing-title">Du lab,<br>en profondeur</h2>
     </div>
     <p class="s-intro reveal d1">
@@ -701,7 +683,6 @@
 <section id="horizon" aria-labelledby="horizon-title">
   <div class="s-inner">
     <div class="reveal">
-      <div class="s-label">À l'Horizon</div>
       <h2 class="s-title" id="horizon-title">Questions que nous<br>étudions encore</h2>
     </div>
     <p class="s-intro reveal d1">
@@ -727,7 +708,7 @@
 <!-- CLOSING CTA -->
 <section id="contact" aria-labelledby="contact-title">
   <div class="contact-inner">
-    <h2 class="contact-title reveal" id="contact-title">Vous construisez au Cameroun&nbsp;? <span class="gold">Parlons-en.</span></h2>
+    <h2 class="contact-title reveal" id="contact-title">Vous construisez au Cameroun&nbsp;? Parlons-en.</h2>
     <div class="contact-ctas reveal d1">
       <a href="mailto:contact@uboralabs.com" class="btn-primary">contact@uboralabs.com</a>
       <a href="https://products.uboralabs.com/fr" target="_blank" rel="noopener" class="btn-ghost">Voir nos produits</a>
