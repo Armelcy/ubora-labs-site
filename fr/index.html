@@ -287,6 +287,7 @@
     .f-links { list-style:none; display:flex; flex-direction:column; gap:.75rem; }
     .f-links a { color:var(--white-dim); font-size:.92rem; transition:color .2s; }
     .f-links a:hover { color:var(--gold); }
+    .f-address { color:var(--white-dim); font-size:.92rem; line-height:1.6; }
     .f-contact-email { color:var(--gold) !important; border-bottom:1px solid var(--gold-border); padding-bottom:2px; transition:border-color .2s; }
     .f-contact-email:hover { border-color:var(--gold); }
     .f-note { color:var(--white-faint); font-size:.82rem; }
@@ -364,9 +365,26 @@
         "url": "https://uboralabs.com",
         "logo": "https://uboralabs.com/logo.png",
         "description": "Ubora Labs is an R&D studio building Africa-first digital infrastructure for Cameroon: school payments, home services, rental management, and creator marketing.",
+        "legalName": "Ubora Labs SUARL",
+        "email": "contact@uboralabs.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Ndogbong (fin Goudron)",
+          "addressLocality": "Douala",
+          "addressCountry": "CM"
+        },
+        "identifier": {
+          "@type": "PropertyValue",
+          "name": "RCCM",
+          "value": "CM-DLA-03-2025-B13-00579"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Cameroon"
+        },
         "foundingLocation": {
           "@type": "Place",
-          "name": "Cameroon"
+          "name": "Douala, Cameroon"
         },
         "parentOrganization": {
           "@type": "Organization",
@@ -754,12 +772,13 @@
       <div class="f-col-title">Contact</div>
       <ul class="f-links">
         <li><a href="mailto:contact@uboralabs.com" class="f-contact-email">contact@uboralabs.com</a></li>
+        <li class="f-address">Ubora Labs SUARL<br>Ndogbong (fin Goudron)<br>Douala, Cameroun</li>
         <li><a href="/" hreflang="en" lang="en">English version</a></li>
       </ul>
     </div>
   </div>
   <div class="footer-bottom">
-    <p>© 2026 Ubora Labs. Tous droits réservés.</p>
+    <p>© 2026 Ubora Labs. Tous droits réservés. RCCM CM-DLA-03-2025-B13-00579.</p>
     <p>Une entreprise du Groupe Leukam</p>
   </div>
 </footer>
